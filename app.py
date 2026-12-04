@@ -103,6 +103,7 @@ def auth_panel():
     mode = st.sidebar.radio("Account action", ["Sign in", "Create account"], horizontal=False)
     email = st.sidebar.text_input("Email", key="auth_email")
     password = st.sidebar.text_input("Password", type="password", key="auth_password")
+    st.sidebar.caption(f"Debug: email={bool(email.strip())}, password={bool(password)}")
     if mode == "Sign in":
         if st.sidebar.button("Sign in", type="primary", use_container_width=True):
             try:
